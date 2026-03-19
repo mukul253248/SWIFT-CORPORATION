@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Corporation Limited | Business Portal</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; line-height: 1.6; color: #333; }
+        header { background: #003366; color: white; padding: 20px 5%; text-align: center; }
+        .container { padding: 40px 5%; max-width: 1000px; margin: auto; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .upload-box { background: #f9f9f9; padding: 30px; border: 2px dashed #003366; text-align: center; margin-top: 40px; }
+        .btn { background: #003366; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        footer { text-align: center; padding: 20px; background: #eee; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Swift Corporation Limited</h1>
+    <p>Manufacturer & Exporter of Home Furnishings</p>
+</header>
+
+<div class="container">
+    <div class="details-grid">
+        <div class="card">
+            <h3>Company Identity</h3>
+            <p><strong>CIN:</strong> U74900HR2002PLC075585</p>
+            <p><strong>Status:</strong> Active</p>
+            <p><strong>Specialization:</strong> Textiles & Decor</p>
+        </div>
+        <div class="card">
+            <h3>Contact Details</h3>
+            <p><strong>Address:</strong> Plot No. 89, Sector-7, IMT Manesar, Gurugram, HR</p>
+            <p><strong>Email:</strong> info@swiftcorporation.in</p>
+            <p><strong>Phone:</strong> +91 124 436 7930</p>
+        </div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="upload-box">
+        <h3>Submit Product Samples</h3>
+        <p>Select a file to send your design samples to our production team.</p>
+        <form id="uploadForm">
+            <input type="file" id="sampleInput" style="margin-bottom: 20px;" required><br>
+            <button type="submit" class="btn">Upload Now</button>
+        </form>
+        <p id="status" style="color: green; font-weight: bold; margin-top: 15px;"></p>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 Swift Corporation Ltd. | Gurugram, India<br> This web page is created by Mukul Gupta</p>
+</footer>
+
+<script>
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const file = document.getElementById('sampleInput').files[0];
+        if(file) {
+            document.getElementById('status').innerText = "File '" + file.name + "' received successfully!";
+        }
+    });
+</script>
+
+</body>
+</html>
